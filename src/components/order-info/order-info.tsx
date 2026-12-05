@@ -1,21 +1,30 @@
+import { fetchOrderByNumber } from '@slices/orderSlice';
 import { Preloader, OrderInfoUI } from '@ui';
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+
+import { useSelector, useDispatch } from '@services/store';
 
 import type { TIngredient } from '@utils-types';
 
-export const OrderInfo = (): React.JSX.Element => {
-  /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0,
-  };
+export type TOrderInfoProps = {
+  isModal?: boolean;
+};
 
-  const ingredients: TIngredient[] = [];
+export const OrderInfo = ({ isModal = false }: TOrderInfoProps): React.JSX.Element => {
+  /** TODO: взять переменные orderData и ingredients из стора */
+  const dispatch = useDispatch();
+  const { number } = useParams<{ number: string }>();
+
+  const ingredients = useSelector((state) => state.ingredients.ingredients);
+  const orderData = useSelector((state) => state.order.orderData);
+
+  useEffect(() => {
+    const orderNumber = Number(number);
+    if (orderNumber) {
+      void dispatch(fetchOrderByNumber(orderNumber));
+    }
+  }, [dispatch, number]);
 
   /* Готовим данные для отображения */
   const orderInfo = useMemo(() => {
@@ -61,5 +70,5 @@ export const OrderInfo = (): React.JSX.Element => {
     return <Preloader />;
   }
 
-  return <OrderInfoUI orderInfo={orderInfo} />;
+  return <OrderInfoUI orderInfo={orderInfo} isModal={isModal} />;
 };

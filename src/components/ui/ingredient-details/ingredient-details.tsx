@@ -1,16 +1,20 @@
 import { memo } from 'react';
 
-import type { IngredientDetailsUIProps } from './type';
+import type { TIngredientDetailsUIProps } from './type';
 
 import styles from './ingredient-details.module.css';
 
 export const IngredientDetailsUI = memo(function IngredientDetailsUI({
   ingredientData,
-}: IngredientDetailsUIProps): React.JSX.Element {
+  isModal = false,
+}: TIngredientDetailsUIProps): React.JSX.Element {
   const { name, image_large, calories, proteins, fat, carbohydrates } = ingredientData;
 
   return (
     <div className={styles.content}>
+      {!isModal && (
+        <h2 className="text text_type_main-large mt-10 mb-4">Детали ингредиента</h2>
+      )}
       <img alt="изображение ингредиента." src={image_large} />
       <h3 className="text text_type_main-medium mt-2 mb-4">{name}</h3>
       <ul className={`${styles.nutritional_values} text_type_main-default`}>
