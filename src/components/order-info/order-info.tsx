@@ -15,16 +15,17 @@ export const OrderInfo = ({ isModal = false }: TOrderInfoProps): React.JSX.Eleme
   /** TODO: взять переменные orderData и ingredients из стора */
   const dispatch = useDispatch();
   const { number } = useParams<{ number: string }>();
+  const orderNumber = Number(number);
 
   const ingredients = useSelector((state) => state.ingredients.ingredients);
   const orderData = useSelector((state) => state.order.orderData);
+  const error = useSelector((state) => state.order.error);
 
   useEffect(() => {
-    const orderNumber = Number(number);
     if (orderNumber) {
       void dispatch(fetchOrderByNumber(orderNumber));
     }
-  }, [dispatch, number]);
+  }, [dispatch, orderNumber]);
 
   /* Готовим данные для отображения */
   const orderInfo = useMemo(() => {
@@ -65,6 +66,14 @@ export const OrderInfo = ({ isModal = false }: TOrderInfoProps): React.JSX.Eleme
       total,
     };
   }, [orderData, ingredients]);
+
+  if (!orderNumber) {
+    return <p className="text text_type_main-default">Некорректный номер заказа</p>;
+  }
+
+  if (error) {
+    return <p className="text text_type_main-default">{error}</p>;
+  }
 
   if (!orderInfo) {
     return <Preloader />;

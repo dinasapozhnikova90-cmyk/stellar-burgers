@@ -72,7 +72,11 @@ export const orderSlice = createSlice({
       })
       .addCase(fetchOrderByNumber.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.orderData = action.payload;
+        state.orderData = action.payload ?? null;
+
+        if (!state.orderData) {
+          state.error = 'Заказ не найден';
+        }
       })
       .addCase(fetchOrderByNumber.rejected, (state, action) => {
         state.isLoading = false;

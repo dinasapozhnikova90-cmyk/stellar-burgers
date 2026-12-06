@@ -87,15 +87,15 @@ const RouteComponent = (): React.JSX.Element => {
     void navigate(-1);
   };
 
-  useEffect(() => {
-    const navEntry = performance.getEntriesByType('navigation')[0] as
-      | PerformanceNavigationTiming
-      | undefined;
+  //useEffect(() => {
+  //  const navEntry = performance.getEntriesByType('navigation')[0] as
+  //    | PerformanceNavigationTiming
+  //    | undefined;
 
-    if (navEntry?.type === 'reload' && background) {
-      void navigate(location.pathname, { replace: true, state: null });
-    }
-  }, [background, location.pathname, navigate]);
+  //  if (navEntry?.type === 'reload' && background) {
+  //    void navigate(location.pathname, { replace: true, state: null });
+  //  }
+  //}, [background, location.pathname, navigate]);
 
   // Достаём номер из /feed/12345 или /profile/orders/12345
   const orderRegex = /\/(?:feed|profile\/orders)\/(\d+)/;
